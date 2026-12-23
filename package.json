@@ -1,0 +1,7 @@
+{
+  "name": "herdr-agent-prs",
+  "private": true,
+  "type": "module",
+  "description": "Herdr mod: GitHub pull requests your coding agents mention, grouped by agent.",
+  "scripts": { "test": "node --test tests/*.test.js" }
+}

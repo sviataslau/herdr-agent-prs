@@ -1,0 +1,8 @@
+{
+  "place": "none",
+  "title": "Agent PRs",
+  "overlay": { "kind": "popup", "width": 400, "height": 520 },
+  "palette": [
+    { "title": "Agent PRs: pull requests agents mentioned", "command": "mod.open", "args": { "name": "agent-prs" }, "words": "github pull requests pr links" }
+  ]
+}
