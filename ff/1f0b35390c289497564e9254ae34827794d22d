@@ -1,0 +1,53 @@
+.gitignore
+  s_c0f089abfb0acc::t_f3210620ff8657 1-2
+LICENSE
+  s_c0f089abfb0acc::t_875e934af8f7a0 1-21
+README.md
+  s_c0f089abfb0acc::t_6ebe045051e276 1-50
+RECIPE.md
+  s_c0f089abfb0acc::t_80870cb48f71af 1-53
+mods/agent-prs/history.js
+  s_5d01f3dfb2f48e::t_f448238013c52d 1-67
+mods/agent-prs/main.js
+  s_5d01f3dfb2f48e::t_35fa5a895e6492 1-390
+mods/agent-prs/mod.json
+  s_5d01f3dfb2f48e::t_90a9e4b5371081 1-8
+mods/agent-prs/pr.svg
+  s_5d01f3dfb2f48e::t_e3f803b2aab4e0 1
+mods/agent-prs/refresh.svg
+  s_5d01f3dfb2f48e::t_b8d0d320d0cf4a 1
+mods/agent-prs/scan.js
+  s_5d01f3dfb2f48e::t_db3dee6a5c0ddc 1-74
+mods/agent-prs/x.svg
+  s_5d01f3dfb2f48e::t_a4a8f328f272d6 1
+package.json
+  s_5d01f3dfb2f48e::t_e3e276160bdd6d 1-7
+tests/history.test.js
+  s_5d01f3dfb2f48e::t_763c28f31e2756 1-31
+tests/scan.test.js
+  s_5d01f3dfb2f48e::t_1cf418eb633798 1-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ff1f0b35390c289497564e9254ae34827794d22d",
+  "prompts": {},
+  "sessions": {
+    "s_5d01f3dfb2f48e": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "01a2a09c-1b9a-7028-a8c0-c9b8b66f9d0e",
+        "model": "anthropic/claude-opus-5-5"
+      },
+      "human_author": "Slava Severin <610607+sviataslau@users.noreply.github.com>"
+    },
+    "s_c0f089abfb0acc": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2a09c-1b9a-7028-a8c0-c9b8b66f9d0e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Slava Severin <610607+sviataslau@users.noreply.github.com>"
+    }
+  }
+}
