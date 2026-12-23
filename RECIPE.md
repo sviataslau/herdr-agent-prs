@@ -11,6 +11,8 @@ A sidebar list called PULL REQUESTS, under the agents list. It shows every GitHu
 - **PR rows,** newest mention first: a git-pull-request icon at 13 px, coloured by state (open `working`, draft `dim`, merged `ansi5`, closed `blocked`, unknown `dim`), then `#number` in 12 px `dim` text, the title in 12.5 px `foreground` text, truncated, and the time of the last mention ("now", "5m", "3h", "2d").
 - **Empty list:** "Pull requests your agents mention show up here."
 - **Narrower than 160 px:** only the PR icon and the count. A click opens the popup.
+- **Props `{view: "none"}`:** draws nothing and still updates the shared state. Use it when another mod shows the PRs.
+- **PRs GitHub can't find** (`gh` says it could not resolve them) are marked `missing` and hidden.
 
 ## How it behaves
 

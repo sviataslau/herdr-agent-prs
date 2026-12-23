@@ -226,7 +226,10 @@ export default class AgentPrs extends View {
           const d = JSON.parse(res.stdout);
           next = { title: d.title, state: d.state, draft: Boolean(d.isDraft), at: Date.now() };
         } catch (e) {
-          next = { ...(load().info[key] ?? {}), error: String(e?.message ?? e).slice(0, 200), at: Date.now() };
+          const error = String(e?.message ?? e).slice(0, 200);
+          // GitHub says there is no such PR (a made-up or example link): `missing` hides it everywhere.
+          const missing = /could not resolve to a|not found|404/i.test(error);
+          next = { ...(load().info[key] ?? {}), error, missing, at: missing ? Date.now() + 365 * 86400000 : Date.now() };
         } finally {
           runtime.fetching.delete(key);
         }
@@ -288,7 +291,7 @@ export default class AgentPrs extends View {
     return Object.entries(store.terminals)
       .map(([address, entry]) => ({
         address, agent: byAddress.get(address), terminal: byTerminal.get(address),
-        prs: Object.values(entry.prs ?? {}).sort((a, b) => b.last - a.last),
+        prs: Object.values(entry.prs ?? {}).filter(pr => !store.info[pr.key]?.missing).sort((a, b) => b.last - a.last),
       }))
       .filter(g => g.prs.length && (g.agent || g.terminal))
       .sort((a, b) => b.prs[0].last - a.prs[0].last);
@@ -353,6 +356,8 @@ export default class AgentPrs extends View {
   }
 
   render(cx) {
+    // view "none": keep finding PRs for other mods (shared "agent-prs") and draw nothing.
+    if (props()?.view === "none") return div().size_full();
     const t = theme();
     const sample = this.demo ? demo() : null;
     const store = sample?.store ?? load();

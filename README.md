@@ -32,11 +32,20 @@ Herdr's shipped layouts are read-only. To use one, copy it first: `herdr-app do 
 
 ## For other mods
 
-The data is in shared state, so another mod can show it, for example as badges on agent rows:
+The data is in shared state, so another mod can show it, for example as rows under each agent in your own sidebar:
 
 ```js
 shared("agent-prs") // { v: 2, terminals: { [address]: { prs: { [key]: { url, owner, repo, number, first, last } } } },
-                    //   info: { [key]: { title, state, draft, at } } }
+                    //   info: { [key]: { title, state, draft, missing, at } } }
+```
+
+Skip PRs whose `info[key].missing` is true. These are links GitHub doesn't know about, such as examples or made-up links.
+
+If another mod shows the PRs, you can hide this mod's own list with `"view": "none"`. The mod still finds PRs and writes them to shared state, but draws nothing. It still needs a block somewhere in the layout: Herdr starts a mod only when its block is shown, so a block marked `"hidden": true` would never run. An empty strip works well, such as a bottom margin:
+
+```json
+{ "id": "work-bottom", "type": "row", "size": { "px": 8 },
+  "children": [ { "id": "agent-prs", "type": "block", "content": { "mod": "agent-prs", "props": { "view": "none" } } } ] }
 ```
 
 ## Develop
