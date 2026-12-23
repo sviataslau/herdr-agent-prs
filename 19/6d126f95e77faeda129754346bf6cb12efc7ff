@@ -1,0 +1,29 @@
+README.md
+  s_c0f089abfb0acc::t_d482f9f21a8b51 3-4,48-53
+RECIPE.md
+  s_c0f089abfb0acc::t_c697d0676ac1f9 5-6,29
+mods/agent-prs/demo.js
+  s_c0f089abfb0acc::t_012aad14c4cfb1 1-37
+mods/agent-prs/gpui-kit.d.ts
+  s_c0f089abfb0acc::t_92999cd4191888 1-22951
+mods/agent-prs/jsconfig.json
+  s_c0f089abfb0acc::t_9d404e56922b8c 1-32
+mods/agent-prs/main.js
+  s_c0f089abfb0acc::t_5cf52677a1dab1 17,68-69,357-359,391-396
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "196d126f95e77faeda129754346bf6cb12efc7ff",
+  "prompts": {},
+  "sessions": {
+    "s_c0f089abfb0acc": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2a09c-1b9a-7028-a8c0-c9b8b66f9d0e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Slava Severin <610607+sviataslau@users.noreply.github.com>"
+    }
+  }
+}
