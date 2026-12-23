@@ -14,6 +14,7 @@ import { h_flex, v_flex } from "gpui-base";
 import { agents, terminals, machines, exec, run, theme, shared, setShared, props, closeOverlay, checking, window, notify } from "herdr";
 import { findPullRequests } from "./scan.js";
 import { phrasesFrom, historyCommand, parseHistory } from "./history.js";
+import { demo } from "./demo.js";
 
 const STORE = "agent-prs";
 const VERSION = 2;
@@ -64,7 +65,8 @@ export default class AgentPrs extends View {
     this.started = Date.now();
     this.hovered = null;
     this.width = 300;
-    if (checking()) return;
+    this.demo = props()?.demo === true;
+    if (checking() || this.demo) return;
     if (shared(STORE)?.v !== VERSION) setShared(STORE, load());
     this.reconcile(cx);
     cx.timer.every(3000, cx => this.reconcile(cx));
@@ -352,8 +354,9 @@ export default class AgentPrs extends View {
 
   render(cx) {
     const t = theme();
-    const store = load();
-    const groups = this.groups();
+    const sample = this.demo ? demo() : null;
+    const store = sample?.store ?? load();
+    const groups = sample?.groups ?? this.groups();
     const count = groups.reduce((n, g) => n + g.prs.length, 0);
     const overlay = props()?.overlay;
     const narrow = this.width < 160;
@@ -385,6 +388,11 @@ export default class AgentPrs extends View {
       : v_flex().id("agent-prs-list").flex_1().min_h(0).px(8).pb(8).overflow_y_scrollbar()
         .children(groups.flatMap(g => [this.groupHeader(t, g), ...g.prs.map(pr => this.prRow(t, g, pr, store))]));
 
-    return root.child(header).child(body);
+    const view = root.child(header).child(body);
+    // Demo: a sidebar-sized card in the middle of the pane, ready for a screenshot.
+    if (this.demo) return div().size_full().flex().items_center().justify_center().bg(t.canvas ?? t.background)
+      .child(div().w(360).h(372).flex().flex_col().rounded(12).border(1).border_color(t.border).bg(t.chrome ?? t.surface)
+        .overflow_hidden().child(view));
+    return view;
   }
 }

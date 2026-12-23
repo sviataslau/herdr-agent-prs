@@ -2,6 +2,8 @@
 
 A sidebar list called PULL REQUESTS, under the agents list. It shows every GitHub pull request that a coding agent mentioned in its terminal, grouped by agent, with each PR's state, number and title. Clicking a row opens the PR on GitHub.
 
+![Agent PRs](preview.png)
+
 ## What you see
 
 - **Heading:** a 30 px row, 11 px medium `muted` text "PULL REQUESTS", the total count in `dim`, and a 26 px refresh button on the right. As a popup, a close button is also shown.
@@ -24,6 +26,7 @@ A sidebar list called PULL REQUESTS, under the agents list. It shows every GitHu
   - `main.js` is the view and the watchers.
   - `scan.js` finds PR links on a screen. It joins links that the terminal wrapped.
   - `history.js` finds the transcript and reads its PRs.
+  - `demo.js` is sample data, shown with props `{demo: true}` in a 360×372 card, for screenshots.
   - `mod.json` sets `place: none`, a 400×520 popup overlay and a palette entry that runs `mod.open {name: "agent-prs"}`.
 - **Watchers:** one per agent in `agents()`, running `exec("hc", ["wait", addr, "--output", "github.com/", "--timeout", "240", "--json"], {timeout: 270000})`. They start again in a loop. A module-level map makes sure each terminal has only one watcher, even with several copies of the mod open.
 - **Screen read:** `hc read <addr> --json` gives the screen only for full-screen agents. Its `.text` goes through `findPullRequests(text, cols)`.

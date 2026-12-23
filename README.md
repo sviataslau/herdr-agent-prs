@@ -1,5 +1,7 @@
 # Agent PRs: a Herdr mod
 
+![Agent PRs](preview.png)
+
 A **Pull Requests** list for the [Herdr](https://herdr.dev) desktop app. It shows every GitHub pull request your coding agents mention, grouped by agent. Each row shows the PR's state, number and title. Click a row to open the PR on GitHub.
 
 - **Any agent.** It reads what the terminal shows, so it works with pi, Claude Code, Codex and any other agent.
@@ -41,6 +43,12 @@ shared("agent-prs") // { v: 2, terminals: { [address]: { prs: { [key]: { url, ow
 
 ```sh
 npm test   # the screen parser and the transcript search, no Herdr needed
+```
+
+To show sample data instead of real terminals (for screenshots):
+
+```sh
+herdr-app do tab.new --name demo --mod agent-prs --props '{"demo":true}'
 ```
 
 ## Limits
