@@ -1,0 +1,23 @@
+README.md
+  s_c0f089abfb0acc::t_75739c10a2e862 35,39-48
+RECIPE.md
+  s_c0f089abfb0acc::t_021c6881c09786 14-15
+mods/agent-prs/main.js
+  s_c0f089abfb0acc::t_1376068f518d68 229-232,294,359-360
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "eae80f62678b76050d2f4956518af6aef00f4f28",
+  "prompts": {},
+  "sessions": {
+    "s_c0f089abfb0acc": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2a09c-1b9a-7028-a8c0-c9b8b66f9d0e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Slava Severin <610607+sviataslau@users.noreply.github.com>"
+    }
+  }
+}
